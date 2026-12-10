@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en" data-theme="warm-paper">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#A65D3B" />
+    <title>OnBook — Calm Docs Reader, Notes & Summaries</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23A65D3B'/%3E%3Cpath d='M9 7.5A2.5 2.5 0 0 1 11.5 5H22a1.5 1.5 0 0 1 1.5 1.5v19a1 1 0 0 1-1.5.86L16 23l-6 3.36A1 1 0 0 1 8.5 25.5v-18Z' fill='%23FBF8F2'/%3E%3C/svg%3E"
+    />
+    <style>
+      html, body { margin: 0; padding: 0; background: #ede7dc; color: #2d2722; }
+      html[data-theme='soft-sage'], html[data-theme='soft-sage'] body { background: #dce5dc; color: #1f2d23; }
+      html[data-theme='amber-dusk'], html[data-theme='amber-dusk'] body { background: #e2d3b8; color: #392a1c; }
+      html[data-theme='midnight-slate'], html[data-theme='midnight-slate'] body { background: #15171b; color: #e4ddd0; }
+      html[data-theme='deep-night'], html[data-theme='deep-night'] body { background: #0d0f12; color: #ded7ca; }
+    </style>
+    <script>
+      try {
+        var raw = localStorage.getItem('onbook_reader_settings_v1');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && parsed.theme) {
+            document.documentElement.setAttribute('data-theme', parsed.theme);
+          }
+        }
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
